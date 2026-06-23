@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(rgba(255, 165, 0, 0.12), rgba(255, 255, 255, 0.15)), 
+                url('https://img.magnific.com/free-photo/calculator-money-notepad-orange-background-copy-space_169016-24503.jpg?semt=ais_hybrid&w=740&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #1a202c;
+    min-height: 100vh;
+}
+
+.container {
+    animation: fadeInPage 0.6s ease-out forwards;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Premium Glassmorphism Cards with Outer Glows */
+.card {
+    background: rgba(255, 255, 255, 0.65) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    border-radius: 20px !important;
+    color: #1a202c !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Specific Glows for Top Cards */
+.income-card { border: 2px solid #10b981 !important; box-shadow: 0 0 20px rgba(16, 185, 129, 0.2) !important; }
+.expense-card { border: 2px solid #ef4444 !important; box-shadow: 0 0 20px rgba(239, 68, 68, 0.2) !important; }
+.balance-card { border: 2px solid #3b82f6 !important; box-shadow: 0 0 20px rgba(59, 130, 246, 0.2) !important; }
+
+.card-custom:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Form Inputs styling */
+.form-control, .form-select {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border: 1px solid rgba(0, 0, 0, 0.15) !important;
+    color: #1a202c !important;
+    border-radius: 12px !important;
+    font-weight: 500;
+}
+
+.form-control:focus, .form-select:focus {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.25) !important;
+}
+
+/* AI Planner Output Premium Box (High Visibility) */
+#ai-output {
+    background: rgba(248, 250, 252, 0.95) !important;
+    border-left: 6px solid #4f46e5 !important;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.15) !important;
+}
+
+.ai-bullet {
+    list-style: none;
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #334155;
+}
+
+/* Beautiful custom buttons */
+.btn-gradient {
+    background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+    color: white;
+}
+
+/* Badges */
+.badge-income { background: #d1e7dd !important; color: #0f5132 !important; font-weight: 600; }
+.badge-expense { background: #f8d7da !important; color: #842029 !important; font-weight: 600; }
+
+/* Modern CSS Grid Management for Flawless Symmetry Alignment */
+.fintrack-dynamic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.fintrack-dynamic-grid .card {
+    height: 100%;
+    min-height: 440px;
+}
+
+@media (max-width: 992px) {
+    .fintrack-dynamic-grid {
+        grid-template-columns: 1fr;
+    }
+}

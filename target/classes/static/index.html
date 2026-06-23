@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack | AI Powered Wealth Engine</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div id="auth-container" class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+        <div class="card p-5 shadow text-center" style="max-width: 450px; width: 100%;">
+            <h2 class="fw-bold mb-2">💰 FinTrack</h2>
+            <p class="text-secondary small mb-4" id="auth-subtitle">Welcome back! Please login to your wealth dashboard.</p>
+            
+            <form id="auth-form">
+                <div class="mb-3 text-start" id="email-group" style="display: none;">
+                    <label class="form-label text-secondary small fw-bold">Email Address</label>
+                    <input type="email" class="form-control" id="auth-email" placeholder="harsh@example.com">
+                </div>
+                <div class="mb-3 text-start">
+                    <label class="form-label text-secondary small fw-bold">Username</label>
+                    <input type="text" class="form-control" id="auth-username" placeholder="Enter username" required>
+                </div>
+                <div class="mb-4 text-start">
+                    <label class="form-label text-secondary small fw-bold">Password</label>
+                    <input type="password" class="form-control" id="auth-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-gradient w-100 py-2.5 fw-bold" id="auth-btn">Sign In</button>
+            </form>
+            
+            <div class="mt-4 text-secondary small">
+                <span id="auth-toggle-text">Don't have an account?</span> 
+                <a href="#" class="text-primary fw-bold text-decoration-none" id="auth-toggle-btn" onclick="toggleAuthMode()">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard-container" class="container my-5" style="display: none;">
+        <div class="d-flex justify-content-between align-items-center mb-5 flex-wrap">
+            <h2 class="fw-bold text-dark m-0">💰 FinTrack <span class="text-secondary fw-light" id="welcome-user">| AI Wealth Dashboard</span></h2>
+            <div>
+                <a href="http://localhost:8082/api/transactions/export" class="btn btn-gradient px-4 py-2 shadow-sm me-2">
+                    📥 Export Report (CSV)
+                </a>
+                <button class="btn btn-outline-danger px-3 py-2 fw-bold" style="border-radius: 12px;" onclick="handleLogout()">
+                    🚪 Logout
+                </button>
+            </div>
+        </div>
+        
+        <div class="row text-center mb-5">
+            <div class="col-md-4 mb-3">
+                <div class="card p-4 card-custom income-card">
+                    <h5 class="text-secondary fw-semibold">Total Income</h5>
+                    <h2 class="fw-bold text-success mt-2" id="total-income">₹0.00</h2>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card p-4 card-custom expense-card">
+                    <h5 class="text-secondary fw-semibold">Total Expenses</h5>
+                    <h2 class="fw-bold text-danger mt-2" id="total-expense">₹0.00</h2>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card p-4 card-custom balance-card">
+                    <h5 class="text-secondary fw-semibold">Net Balance</h5>
+                    <h2 class="fw-bold text-primary mt-2" id="net-balance">₹0.00</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="fintrack-dynamic-grid mb-5">
+            
+            <div class="card p-4 d-flex flex-column justify-content-between">
+                <h4 class="mb-4 fw-bold text-dark border-bottom pb-2">Add Transaction</h4>
+                <form id="transaction-form" class="h-100 d-flex flex-column justify-content-between">
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small fw-bold">Description (AI Auto-Categorize)</label>
+                        <input type="text" class="form-control" id="description" placeholder="e.g., Dinner at cafe, Salary..." required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small fw-bold">Type</label>
+                        <select class="form-select" id="type" required>
+                            <option value="INCOME">Income (+)</option>
+                            <option value="EXPENSE">Expense (-)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small fw-bold">Category</label>
+                        <input type="text" class="form-control" id="category" placeholder="Auto-fills on description blur..." required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small fw-bold">Amount (₹)</label>
+                        <input type="number" step="0.01" class="form-control" id="amount" required>
+                    </div>
+                    <button type="submit" class="btn btn-gradient w-100 py-2.5 mt-auto">Save Data</button>
+                </form>
+            </div>
+
+            <div class="card p-4 d-flex flex-column justify-content-between">
+                <h4 class="fw-bold text-dark border-bottom pb-2 text-center">📊 Live Data Analytics</h4>
+                <div class="my-auto d-flex align-items-center justify-content-center" style="width: 100%; height: 160px; position: relative;">
+                    <canvas id="analyticsChart"></canvas>
+                </div>
+                <div class="analytics-metrics w-100 mt-3">
+                    <h6 class="fw-bold text-secondary small text-uppercase mb-2">Financial Health Indicators:</h6>
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-semibold">🔥 Monthly Burn Rate</span>
+                            <span id="burn-rate-text" class="fw-bold text-danger">0%</span>
+                        </div>
+                        <div class="progress" style="height: 8px; background: rgba(0,0,0,0.05); border-radius: 10px;">
+                            <div id="burn-rate-bar" class="progress-bar bg-danger" role="progressbar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-semibold">🛡️ Savings Efficiency</span>
+                            <span id="savings-rate-text" class="fw-bold text-success">0%</span>
+                        </div>
+                        <div class="progress" style="height: 8px; background: rgba(0,0,0,0.05); border-radius: 10px;">
+                            <div id="savings-rate-bar" class="progress-bar bg-success" role="progressbar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="p-2 text-center border-0" id="health-badge" style="border-radius: 10px; font-size: 0.8rem; font-weight: 700; background: #e2e8f0; color: #475569;">
+                        🔄 Syncing Metrics...
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-4 d-flex flex-column justify-content-between border-primary shadow-sm">
+                <div class="w-100">
+                    <h4 class="mb-3 fw-bold text-dark border-bottom pb-2">🤖 AI Wishlist Planner</h4>
+                    <div class="row g-2">
+                        <div class="col-7">
+                            <input type="text" class="form-control" id="target-item" placeholder="Item Name">
+                        </div>
+                        <div class="col-5">
+                            <input type="number" class="form-control" id="target-cost" placeholder="Cost (₹)">
+                        </div>
+                        <div class="col-12 mt-2">
+                            <select class="form-select" id="target-time">
+                                <option value="3">3 Months Timeframe</option>
+                                <option value="6">6 Months Timeframe</option>
+                                <option value="12">12 Months Timeframe</option>
+                            </select>
+                        </div>
+                        <div class="col-12 mt-2">
+                            <button class="btn btn-dark w-100 py-2 fw-bold" onclick="analyzeGoal()">Ask AI Engine</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="ai-output" class="mt-3 p-3 w-100 flex-grow-1" style="display:none; overflow-y: auto; background: rgba(255,255,255,0.7); border-radius: 12px; max-height: 180px;">
+                    <h6 class="fw-bold text-primary mb-2" style="font-size: 0.85rem;">🧠 AI Blueprint:</h6>
+                    <div id="ai-insights-list" class="m-0 p-0"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card p-4">
+                    <h4 class="fw-bold text-dark mb-4">Historical Cash Ledger</h4>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr class="text-secondary small fw-bold">
+                                    <th>TRANSACTION</th>
+                                    <th>TYPE</th>
+                                    <th>AMOUNT</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaction-table-body" class="border-0"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
